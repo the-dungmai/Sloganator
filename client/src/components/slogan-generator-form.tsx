@@ -19,6 +19,7 @@ export default function SloganGeneratorForm({ onResults, onLoading }: SloganGene
   const [language, setLanguage] = useState("en");
   const [variants, setVariants] = useState(5);
   const [explainMeaning, setExplainMeaning] = useState(false);
+  const [tone, setTone] = useState("formal");
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -72,6 +73,7 @@ export default function SloganGeneratorForm({ onResults, onLoading }: SloganGene
       language,
       variants,
       explainMeaning,
+      tone,
     });
   };
 
@@ -169,16 +171,121 @@ export default function SloganGeneratorForm({ onResults, onLoading }: SloganGene
       {/* Writing Tone Selector */}
       <div className="mt-6 pt-6 border-t border-gray-200">
         <div className="flex items-center space-x-3">
-          <button 
-            type="button"
-            className="flex items-center space-x-2 px-3 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
-            data-testid="button-tone-selector"
-          >
-            <FileText className="w-4 h-4" />
-            <span className="text-sm">Formal</span>
-            <ChevronDown className="w-4 h-4" />
-          </button>
-          <span className="text-sm text-gray-500">Writing tone</span>
+          <div className="flex-1">
+            <Label className="block text-gray-700 font-medium mb-2">Writing tone</Label>
+            <Select value={tone} onValueChange={setTone}>
+              <SelectTrigger className="w-full text-gray-900" data-testid="select-tone">
+                <div className="flex items-center space-x-2">
+                  <FileText className="w-4 h-4" />
+                  <SelectValue />
+                </div>
+              </SelectTrigger>
+              <SelectContent className="max-h-64 overflow-y-auto">
+                <SelectItem value="formal">
+                  <div className="flex items-center space-x-2">
+                    <span>🏛️</span>
+                    <span>Formal</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="friendly">
+                  <div className="flex items-center space-x-2">
+                    <span>😊</span>
+                    <span>Friendly</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="casual">
+                  <div className="flex items-center space-x-2">
+                    <span>😎</span>
+                    <span>Casual</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="professional">
+                  <div className="flex items-center space-x-2">
+                    <span>💼</span>
+                    <span>Professional</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="diplomatic">
+                  <div className="flex items-center space-x-2">
+                    <span>🤝</span>
+                    <span>Diplomatic</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="confident">
+                  <div className="flex items-center space-x-2">
+                    <span>💪</span>
+                    <span>Confident</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="middle-school">
+                  <div className="flex items-center space-x-2">
+                    <span>📚</span>
+                    <span>Middle school</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="high-school">
+                  <div className="flex items-center space-x-2">
+                    <span>🎓</span>
+                    <span>High school</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="academic">
+                  <div className="flex items-center space-x-2">
+                    <span>🎓</span>
+                    <span>Academic</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="simplified">
+                  <div className="flex items-center space-x-2">
+                    <span>📄</span>
+                    <span>Simplified</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="vivid">
+                  <div className="flex items-center space-x-2">
+                    <span>🦄</span>
+                    <span>Vivid</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="empathetic">
+                  <div className="flex items-center space-x-2">
+                    <span>🤗</span>
+                    <span>Empathetic</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="luxury">
+                  <div className="flex items-center space-x-2">
+                    <span>💎</span>
+                    <span>Luxury</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="engaging">
+                  <div className="flex items-center space-x-2">
+                    <span>👍</span>
+                    <span>Engaging</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="direct">
+                  <div className="flex items-center space-x-2">
+                    <span>🔥</span>
+                    <span>Direct</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="persuasive">
+                  <div className="flex items-center space-x-2">
+                    <span>🎯</span>
+                    <span>Persuasive</span>
+                  </div>
+                </SelectItem>
+                <SelectItem value="custom">
+                  <div className="flex items-center space-x-2">
+                    <span>🧩</span>
+                    <span>Custom...</span>
+                  </div>
+                </SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
         </div>
       </div>
     </div>
