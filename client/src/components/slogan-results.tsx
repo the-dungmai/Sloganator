@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Lightbulb, Copy, Info, Check, Zap, Globe, Brain, Type, Target, Megaphone, Palette, Cpu } from "lucide-react";
+import { Lightbulb, Copy, Info, Check, Zap, Globe, Brain, Type, Target, Megaphone, Palette, Cpu, HelpCircle, ChevronDown } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import type { SloganResponse } from "@shared/schema";
 
@@ -10,6 +10,7 @@ interface SloganResultsProps {
 
 export default function SloganResults({ results, isLoading }: SloganResultsProps) {
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const { toast } = useToast();
 
   const copyToClipboard = async (text: string, index: number) => {
@@ -218,6 +219,73 @@ export default function SloganResults({ results, isLoading }: SloganResultsProps
         <p className="text-slogan-muted leading-relaxed">
           LetsMetrix' Slogan Generator uses a language model that learns patterns, grammar, and vocabulary from large amounts of text data – then uses that knowledge to generate human-like text based on a given prompt or input. The generated text combines both the model's learned information and its understanding of the input.
         </p>
+      </div>
+
+      {/* FAQs Section */}
+      <div className="bg-slogan-surface backdrop-blur-sm rounded-xl p-8 border border-slogan-surface">
+        <div className="flex items-center space-x-3 mb-6">
+          <div className="w-8 h-8 bg-slogan-accent-20 rounded-lg flex items-center justify-center">
+            <HelpCircle className="w-4 h-4 text-slogan-accent" />
+          </div>
+          <h2 className="text-2xl font-bold text-slogan-fg">Frequently Asked Questions</h2>
+        </div>
+        
+        <div className="space-y-4">
+          {[
+            {
+              question: "How does LetsMetrix' Slogan Generator work?",
+              answer: "Our slogan generator uses advanced AI technology to analyze your business description and create compelling slogans. It considers your chosen tone, language, and style preferences to generate personalized slogans that match your brand identity."
+            },
+            {
+              question: "How many slogans can I generate at once?",
+              answer: "You can generate between 3 to 10 slogan variants in a single request. This gives you multiple options to choose from while keeping the results focused and manageable."
+            },
+            {
+              question: "Can I use the generated slogans for commercial purposes?",
+              answer: "Yes, you can use the generated slogans for your business, marketing campaigns, and commercial projects. However, we recommend checking for trademark conflicts and ensuring the slogan aligns with your brand before final use."
+            },
+            {
+              question: "What languages are supported?",
+              answer: "Currently, we support 6 major languages: English, Spanish, French, German, Italian, and Portuguese. This allows you to create slogans for global audiences and international markets."
+            },
+            {
+              question: "How can I get better results from the generator?",
+              answer: "For best results, provide a detailed business description (at least 10 characters), choose the appropriate writing tone for your brand, and select the language that matches your target audience. The more specific your description, the more targeted your slogans will be."
+            },
+            {
+              question: "Is there a limit to how many times I can use the tool?",
+              answer: "You can use our slogan generator as many times as needed to find the perfect slogan for your business. Each generation provides fresh, creative ideas to help you find the ideal match."
+            },
+            {
+              question: "Can I modify the generated slogans?",
+              answer: "Absolutely! The generated slogans are starting points for your creativity. Feel free to modify, combine, or use them as inspiration to create the perfect slogan that represents your brand."
+            },
+            {
+              question: "What makes a good slogan?",
+              answer: "A good slogan is memorable, concise, and clearly communicates your brand's value proposition. It should be easy to remember, reflect your brand personality, and resonate with your target audience. Our AI considers these factors when generating suggestions."
+            }
+          ].map((faq, index) => (
+            <div key={index} className="border border-slogan-surface rounded-lg">
+              <button
+                className="w-full flex items-center justify-between p-4 text-left hover:bg-slogan-surface-hover transition-colors"
+                onClick={() => setOpenFaqIndex(openFaqIndex === index ? null : index)}
+                data-testid={`button-faq-${index}`}
+              >
+                <h3 className="font-semibold text-slogan-fg pr-4">{faq.question}</h3>
+                <ChevronDown 
+                  className={`w-5 h-5 text-slogan-muted transition-transform ${
+                    openFaqIndex === index ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {openFaqIndex === index && (
+                <div className="px-4 pb-4">
+                  <p className="text-slogan-muted leading-relaxed">{faq.answer}</p>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
