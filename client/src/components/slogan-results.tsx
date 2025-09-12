@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Lightbulb, Copy, Info, Check, Zap, Globe, Brain, Type } from "lucide-react";
+import { Lightbulb, Copy, Info, Check, Zap, Globe, Brain, Type, Target, Megaphone, Palette, Cpu } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import type { SloganResponse } from "@shared/schema";
 
@@ -158,6 +158,66 @@ export default function SloganResults({ results, isLoading }: SloganResultsProps
             Understand the strategy behind each slogan
           </p>
         </div>
+      </div>
+
+      {/* Use Cases Section */}
+      <div className="bg-slogan-surface backdrop-blur-sm rounded-xl p-8 border border-slogan-surface">
+        <h2 className="text-2xl font-bold mb-6 text-slogan-fg">Use cases of LetsMetrix' Slogan Generator</h2>
+        
+        <div className="space-y-6">
+          {/* Branding and Marketing */}
+          <div className="flex items-start space-x-4">
+            <div className="flex-shrink-0 w-8 h-8 bg-slogan-accent-20 rounded-lg flex items-center justify-center mt-1">
+              <Target className="w-4 h-4 text-slogan-accent" />
+            </div>
+            <div>
+              <h3 className="font-semibold text-lg mb-2 text-slogan-fg">Branding and marketing.</h3>
+              <p className="text-slogan-muted leading-relaxed">
+                LetsMetrix' Slogan Generator is an excellent tool for businesses and marketers looking to create compelling and memorable slogans for their brands, products, or marketing campaigns. It generates a wide range of slogan ideas based on keywords or brand attributes, helping to capture the essence of the brand and communicate its unique value proposition. This tool simplifies the creative process and enables businesses to develop impactful slogans that resonate with their target audience, leaving a lasting impression.
+              </p>
+            </div>
+          </div>
+
+          {/* Advertising and Campaigns */}
+          <div className="flex items-start space-x-4">
+            <div className="flex-shrink-0 w-8 h-8 bg-slogan-accent-20 rounded-lg flex items-center justify-center mt-1">
+              <Megaphone className="w-4 h-4 text-slogan-accent" />
+            </div>
+            <div>
+              <h3 className="font-semibold text-lg mb-2 text-slogan-fg">Advertising and campaigns.</h3>
+              <p className="text-slogan-muted leading-relaxed">
+                LetsMetrix' Slogan Generator is highly beneficial for advertisers and campaign managers who need catchy and attention-grabbing slogans for their advertising materials. It provides a constant stream of creative ideas that can be used in print ads, digital banners, social media campaigns, or TV commercials. By utilizing this tool, advertisers can craft slogans that evoke emotions, pique curiosity, and effectively convey the key message of their campaigns, enhancing brand recall and driving engagement.
+              </p>
+            </div>
+          </div>
+
+          {/* Personal and Creative Projects */}
+          <div className="flex items-start space-x-4">
+            <div className="flex-shrink-0 w-8 h-8 bg-slogan-accent-20 rounded-lg flex items-center justify-center mt-1">
+              <Palette className="w-4 h-4 text-slogan-accent" />
+            </div>
+            <div>
+              <h3 className="font-semibold text-lg mb-2 text-slogan-fg">Personal and creative projects.</h3>
+              <p className="text-slogan-muted leading-relaxed">
+                LetsMetrix' Slogan Generator is not limited to commercial use; it can also be utilized for personal or creative projects. Whether you're organizing an event, starting a personal blog, or working on a creative endeavor, this tool can help you generate slogans that encapsulate the spirit, theme, or purpose of your project. It sparks ideas and provides a starting point for developing memorable taglines or mottos that resonate with your audience and add a unique touch to your personal or creative ventures.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Technology Section */}
+      <div className="bg-slogan-surface backdrop-blur-sm rounded-xl p-8 border border-slogan-surface">
+        <div className="flex items-center space-x-3 mb-4">
+          <div className="w-8 h-8 bg-slogan-accent-20 rounded-lg flex items-center justify-center">
+            <Cpu className="w-4 h-4 text-slogan-accent" />
+          </div>
+          <h2 className="text-2xl font-bold text-slogan-fg">The technology behind LetsMetrix' Slogan Generator</h2>
+        </div>
+        
+        <p className="text-slogan-muted leading-relaxed">
+          LetsMetrix' Slogan Generator uses a language model that learns patterns, grammar, and vocabulary from large amounts of text data – then uses that knowledge to generate human-like text based on a given prompt or input. The generated text combines both the model's learned information and its understanding of the input.
+        </p>
       </div>
     </div>
   );
