@@ -128,38 +128,6 @@ export default function SloganResults({ results, isLoading }: SloganResultsProps
         </ul>
       </div>
 
-      {/* Features Section */}
-      <div className="grid md:grid-cols-3 gap-4">
-        <div className="text-center p-4 bg-slogan-surface rounded-lg border border-slogan-surface">
-          <div className="w-10 h-10 bg-slogan-accent-20 rounded-lg flex items-center justify-center mx-auto mb-3">
-            <Zap className="w-5 h-5 text-slogan-accent" />
-          </div>
-          <h3 className="font-semibold text-sm mb-1 text-slogan-fg">Instant Generation</h3>
-          <p className="text-xs text-slogan-muted">
-            Get multiple creative slogans in seconds
-          </p>
-        </div>
-
-        <div className="text-center p-4 bg-slogan-surface rounded-lg border border-slogan-surface">
-          <div className="w-10 h-10 bg-slogan-accent-20 rounded-lg flex items-center justify-center mx-auto mb-3">
-            <Globe className="w-5 h-5 text-slogan-accent" />
-          </div>
-          <h3 className="font-semibold text-sm mb-1 text-slogan-fg">Multiple Languages</h3>
-          <p className="text-xs text-slogan-muted">
-            Create slogans for global audiences
-          </p>
-        </div>
-
-        <div className="text-center p-4 bg-slogan-surface rounded-lg border border-slogan-surface">
-          <div className="w-10 h-10 bg-slogan-accent-20 rounded-lg flex items-center justify-center mx-auto mb-3">
-            <Brain className="w-5 h-5 text-slogan-accent" />
-          </div>
-          <h3 className="font-semibold text-sm mb-1 text-slogan-fg">AI Explanations</h3>
-          <p className="text-xs text-slogan-muted">
-            Understand the strategy behind each slogan
-          </p>
-        </div>
-      </div>
 
       {/* Use Cases Section */}
       <div className="bg-slogan-surface backdrop-blur-sm rounded-xl p-8 border border-slogan-surface">
@@ -221,8 +189,41 @@ export default function SloganResults({ results, isLoading }: SloganResultsProps
         </p>
       </div>
 
+      {/* Features Section */}
+      <div className="grid md:grid-cols-3 gap-4">
+        <div className="text-center p-4 bg-slogan-surface rounded-lg border border-slogan-surface">
+          <div className="w-10 h-10 bg-slogan-accent-20 rounded-lg flex items-center justify-center mx-auto mb-3">
+            <Zap className="w-5 h-5 text-slogan-accent" />
+          </div>
+          <h3 className="font-semibold text-sm mb-1 text-slogan-fg">Instant Generation</h3>
+          <p className="text-xs text-slogan-muted">
+            Get multiple creative slogans in seconds
+          </p>
+        </div>
+
+        <div className="text-center p-4 bg-slogan-surface rounded-lg border border-slogan-surface">
+          <div className="w-10 h-10 bg-slogan-accent-20 rounded-lg flex items-center justify-center mx-auto mb-3">
+            <Globe className="w-5 h-5 text-slogan-accent" />
+          </div>
+          <h3 className="font-semibold text-sm mb-1 text-slogan-fg">Multiple Languages</h3>
+          <p className="text-xs text-slogan-muted">
+            Create slogans for global audiences
+          </p>
+        </div>
+
+        <div className="text-center p-4 bg-slogan-surface rounded-lg border border-slogan-surface">
+          <div className="w-10 h-10 bg-slogan-accent-20 rounded-lg flex items-center justify-center mx-auto mb-3">
+            <Brain className="w-5 h-5 text-slogan-accent" />
+          </div>
+          <h3 className="font-semibold text-sm mb-1 text-slogan-fg">AI Explanations</h3>
+          <p className="text-xs text-slogan-muted">
+            Understand the strategy behind each slogan
+          </p>
+        </div>
+      </div>
+
       {/* FAQs Section */}
-      <div className="bg-slogan-surface backdrop-blur-sm rounded-xl p-8 border border-slogan-surface">
+      <div id="faqs" className="bg-slogan-surface backdrop-blur-sm rounded-xl p-8 border border-slogan-surface">
         <div className="flex items-center space-x-3 mb-6">
           <div className="w-8 h-8 bg-slogan-accent-20 rounded-lg flex items-center justify-center">
             <HelpCircle className="w-4 h-4 text-slogan-accent" />
