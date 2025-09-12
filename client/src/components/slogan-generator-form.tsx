@@ -80,22 +80,22 @@ export default function SloganGeneratorForm({ onResults, onLoading }: SloganGene
   const characterCount = businessDescription.length;
 
   return (
-    <div className="bg-white rounded-xl p-8 shadow-xl">
+    <div className="bg-slogan-bg dark:bg-slogan-secondary rounded-xl p-8 shadow-xl border border-slogan-border">
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Business Description Input */}
         <div>
-          <Label className="block text-gray-700 font-medium mb-3">I want a slogan for...</Label>
+          <Label className="block text-slogan-fg font-medium mb-3">I want a slogan for...</Label>
           <div className="relative">
-            <span className="absolute left-3 top-3 text-gray-400">$</span>
+            <span className="absolute left-3 top-3 text-slogan-muted">$</span>
             <Textarea 
-              className="w-full pl-8 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-slogan-accent focus:border-transparent resize-none h-32 text-gray-900 placeholder-gray-400"
+              className="w-full pl-8 pr-4 py-3 border border-slogan-border rounded-lg focus:ring-2 focus:ring-slogan-accent focus:border-transparent resize-none h-32 text-slogan-fg placeholder-slogan-muted bg-slogan-bg dark:bg-slogan-secondary"
               placeholder="Describe your business, product, or service..."
               value={businessDescription}
               onChange={(e) => setBusinessDescription(e.target.value)}
               maxLength={2048}
               data-testid="textarea-business-description"
             />
-            <div className="absolute bottom-3 right-3 text-xs text-gray-400">
+            <div className="absolute bottom-3 right-3 text-xs text-slogan-muted">
               <span data-testid="text-character-count">{characterCount}</span>/2048
             </div>
           </div>
@@ -105,9 +105,9 @@ export default function SloganGeneratorForm({ onResults, onLoading }: SloganGene
         <div className="grid md:grid-cols-3 gap-4">
           {/* Language Selection */}
           <div>
-            <Label className="block text-gray-700 font-medium mb-2">Language</Label>
+            <Label className="block text-slogan-fg font-medium mb-2">Language</Label>
             <Select value={language} onValueChange={setLanguage}>
-              <SelectTrigger className="w-full text-gray-900" data-testid="select-language">
+              <SelectTrigger className="w-full text-slogan-fg bg-slogan-bg dark:bg-slogan-secondary border-slogan-border" data-testid="select-language">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -123,9 +123,9 @@ export default function SloganGeneratorForm({ onResults, onLoading }: SloganGene
 
           {/* Variants Count */}
           <div>
-            <Label className="block text-gray-700 font-medium mb-2">Variants</Label>
+            <Label className="block text-slogan-fg font-medium mb-2">Variants</Label>
             <Select value={variants.toString()} onValueChange={(value) => setVariants(parseInt(value))}>
-              <SelectTrigger className="w-full text-gray-900" data-testid="select-variants">
+              <SelectTrigger className="w-full text-slogan-fg bg-slogan-bg dark:bg-slogan-secondary border-slogan-border" data-testid="select-variants">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -138,7 +138,7 @@ export default function SloganGeneratorForm({ onResults, onLoading }: SloganGene
 
           {/* Explain Meaning Toggle */}
           <div>
-            <Label className="block text-gray-700 font-medium mb-2">Options</Label>
+            <Label className="block text-slogan-fg font-medium mb-2">Options</Label>
             <div className="flex items-center space-x-3 mt-3">
               <label className="toggle-switch">
                 <input 
@@ -149,7 +149,7 @@ export default function SloganGeneratorForm({ onResults, onLoading }: SloganGene
                 />
                 <span className="toggle-slider"></span>
               </label>
-              <span className="text-gray-700">Explain meaning</span>
+              <span className="text-slogan-fg">Explain meaning</span>
             </div>
           </div>
         </div>
@@ -157,7 +157,7 @@ export default function SloganGeneratorForm({ onResults, onLoading }: SloganGene
         {/* Generate Button */}
         <Button 
           type="submit" 
-          className="w-full bg-slogan-accent hover:bg-slogan-accent/90 text-slogan-accent-fg font-semibold py-4 px-6 rounded-lg transition-all duration-200 flex items-center justify-center space-x-2 group"
+          className="w-full bg-slogan-accent hover:bg-slogan-accent-90 text-slogan-accent-fg font-semibold py-4 px-6 rounded-lg transition-all duration-200 flex items-center justify-center space-x-2 group"
           disabled={generateSlogansMutation.isPending}
           data-testid="button-generate"
         >
@@ -169,12 +169,12 @@ export default function SloganGeneratorForm({ onResults, onLoading }: SloganGene
       </form>
 
       {/* Writing Tone Selector */}
-      <div className="mt-6 pt-6 border-t border-gray-200">
+      <div className="mt-6 pt-6 border-t border-slogan-border">
         <div className="flex items-center space-x-3">
           <div className="flex-1">
-            <Label className="block text-gray-700 font-medium mb-2">Writing tone</Label>
+            <Label className="block text-slogan-fg font-medium mb-2">Writing tone</Label>
             <Select value={tone} onValueChange={setTone}>
-              <SelectTrigger className="w-full text-gray-900" data-testid="select-tone">
+              <SelectTrigger className="w-full text-slogan-fg bg-slogan-bg dark:bg-slogan-secondary border-slogan-border" data-testid="select-tone">
                 <div className="flex items-center space-x-2">
                   <FileText className="w-4 h-4" />
                   <SelectValue />

@@ -40,14 +40,15 @@
   --font-mono: Menlo, monospace;
   --radius: 8px;
   
-  /* Custom colors for slogan generator */
-  --slogan-background: hsl(222 84% 5%);
-  --slogan-foreground: hsl(210 40% 98%);
-  --slogan-accent: hsl(15 80% 60%);
-  --slogan-accent-foreground: hsl(222 84% 5%);
-  --slogan-secondary: hsl(217 32% 17%);
-  --slogan-muted: hsl(215 20% 65%);
-  --slogan-border: hsl(217 32% 17%);
+  /* Custom colors for LetsMetrix branding */
+  --slogan-background: hsl(0 0% 100%);
+  --slogan-foreground: hsl(0 0% 13%);
+  --slogan-accent: hsl(42 95% 52%);
+  --slogan-accent-foreground: hsl(0 0% 13%);
+  --slogan-secondary: hsl(0 0% 96%);
+  --slogan-muted: hsl(0 0% 45%);
+  --slogan-border: hsl(0 0% 90%);
+  --slogan-surface-border: hsl(0 0% 88%);
 }
 
 .dark {
@@ -83,6 +84,16 @@
   --sidebar-accent-foreground: hsl(203.7736 87.6033% 52.5490%);
   --sidebar-border: hsl(205.7143 15.7895% 26.0784%);
   --sidebar-ring: hsl(202.8169 89.1213% 53.1373%);
+  
+  /* LetsMetrix dark theme colors */
+  --slogan-background: hsl(0 0% 9%);
+  --slogan-foreground: hsl(0 0% 95%);
+  --slogan-accent: hsl(42 90% 55%);
+  --slogan-accent-foreground: hsl(0 0% 9%);
+  --slogan-secondary: hsl(0 0% 14%);
+  --slogan-muted: hsl(0 0% 65%);
+  --slogan-border: hsl(0 0% 20%);
+  --slogan-surface-border: hsl(0 0% 25%);
 }
 
 @layer base {
@@ -95,9 +106,36 @@
   }
 }
 
-/* Custom gradient background */
+@layer utilities {
+  .bg-slogan-bg { background-color: var(--slogan-background); }
+  .bg-slogan-accent { background-color: var(--slogan-accent); }
+  .bg-slogan-accent-20 { background-color: hsl(42 95% 52% / 0.2); }
+  .bg-slogan-secondary { background-color: var(--slogan-secondary); }
+  .bg-slogan-surface { background-color: var(--slogan-secondary); }
+  .bg-slogan-surface-hover { background-color: hsl(0 0% 94% / 0.8); }
+  .text-slogan-fg { color: var(--slogan-foreground); }
+  .text-slogan-accent { color: var(--slogan-accent); }
+  .text-slogan-accent-fg { color: var(--slogan-accent-foreground); }
+  .text-slogan-muted { color: var(--slogan-muted); }
+  .border-slogan-border { border-color: var(--slogan-border); }
+  .border-slogan-surface { border-color: var(--slogan-surface-border); }
+  .hover\:bg-slogan-accent-90:hover { background-color: hsl(42 95% 52% / 0.9); }
+  .hover\:bg-slogan-secondary:hover { background-color: var(--slogan-secondary); }
+  .hover\:bg-slogan-surface-hover:hover { background-color: hsl(0 0% 92%); }
+  
+  /* Dark mode variants */
+  .dark .bg-slogan-accent-20 { background-color: hsl(42 90% 55% / 0.2); }
+  .dark .bg-slogan-surface-hover { background-color: hsl(0 0% 18% / 0.8); }
+  .dark .hover\:bg-slogan-surface-hover:hover { background-color: hsl(0 0% 22%); }
+}
+
+/* Custom gradient background for LetsMetrix */
 .gradient-bg {
-  background: linear-gradient(135deg, hsl(254 58% 15%) 0%, hsl(231 48% 20%) 25%, hsl(217 91% 20%) 50%, hsl(254 58% 15%) 100%);
+  background: linear-gradient(135deg, hsl(0 0% 98%) 0%, hsl(45 100% 96%) 25%, hsl(45 80% 94%) 50%, hsl(0 0% 100%) 100%);
+}
+
+.dark .gradient-bg {
+  background: linear-gradient(135deg, hsl(0 0% 9%) 0%, hsl(42 20% 12%) 25%, hsl(42 15% 10%) 50%, hsl(0 0% 9%) 100%);
 }
 
 /* Toggle switch styles */
@@ -121,7 +159,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: hsl(217 32% 30%);
+  background-color: var(--slogan-surface-border);
   transition: 0.3s;
   border-radius: 24px;
 }
@@ -133,13 +171,13 @@
   width: 18px;
   left: 3px;
   bottom: 3px;
-  background-color: white;
+  background-color: var(--slogan-background);
   transition: 0.3s;
   border-radius: 50%;
 }
 
 input:checked + .toggle-slider {
-  background-color: hsl(15 80% 60%);
+  background-color: var(--slogan-accent);
 }
 
 input:checked + .toggle-slider:before {
