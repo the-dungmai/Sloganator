@@ -1,0 +1,164 @@
+import { useState } from "react";
+import { Lightbulb, Copy, Info, Check, Zap, Globe, Brain, Type } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import type { SloganResponse } from "@shared/schema";
+
+interface SloganResultsProps {
+  results: SloganResponse | null;
+  isLoading: boolean;
+}
+
+export default function SloganResults({ results, isLoading }: SloganResultsProps) {
+  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const { toast } = useToast();
+
+  const copyToClipboard = async (text: string, index: number) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedIndex(index);
+      setTimeout(() => setCopiedIndex(null), 2000);
+      toast({
+        title: "Copied!",
+        description: "Slogan copied to clipboard",
+      });
+    } catch (error) {
+      toast({
+        title: "Copy Failed",
+        description: "Failed to copy slogan to clipboard",
+        variant: "destructive",
+      });
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="bg-white/10 backdrop-blur-sm rounded-xl p-8 border border-white/20">
+        <h3 className="text-xl font-semibold mb-6 flex items-center space-x-2 text-slogan-fg">
+          <Lightbulb className="w-5 h-5 text-slogan-accent" />
+          <span>Generated Slogans</span>
+        </h3>
+        
+        {/* Loading State */}
+        {isLoading && (
+          <div className="flex items-center justify-center py-12" data-testid="loading-state">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slogan-accent"></div>
+            <span className="ml-3 text-slogan-muted">Generating creative slogans...</span>
+          </div>
+        )}
+
+        {/* Results List */}
+        {results && !isLoading && (
+          <div className="space-y-4" data-testid="results-container">
+            {results.slogans.map((slogan, index) => (
+              <div 
+                key={index}
+                className="bg-white/5 rounded-lg p-4 border border-white/10 hover:bg-white/10 transition-colors group"
+                data-testid={`card-slogan-${index}`}
+              >
+                <div className="flex items-start justify-between">
+                  <div className="flex-1">
+                    <h4 
+                      className="font-medium text-lg mb-2 text-slogan-fg" 
+                      data-testid={`text-slogan-${index}`}
+                    >
+                      "{slogan.text}"
+                    </h4>
+                    {slogan.explanation && (
+                      <p 
+                        className="text-slogan-muted text-sm leading-relaxed"
+                        data-testid={`text-explanation-${index}`}
+                      >
+                        {slogan.explanation}
+                      </p>
+                    )}
+                  </div>
+                  <button 
+                    className="opacity-0 group-hover:opacity-100 ml-4 p-2 hover:bg-white/10 rounded-lg transition-all"
+                    onClick={() => copyToClipboard(slogan.text, index)}
+                    data-testid={`button-copy-${index}`}
+                  >
+                    {copiedIndex === index ? (
+                      <Check className="w-4 h-4 text-slogan-accent" />
+                    ) : (
+                      <Copy className="w-4 h-4 text-slogan-muted" />
+                    )}
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Empty State */}
+        {!results && !isLoading && (
+          <div className="text-center py-12" data-testid="empty-state">
+            <Type className="w-12 h-12 text-slogan-muted mx-auto mb-4" />
+            <h3 className="text-lg font-medium mb-2 text-slogan-fg">Ready to Create Amazing Slogans?</h3>
+            <p className="text-slogan-muted">
+              Enter your business description above and click generate to get started with AI-powered slogan creation.
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* Tips Section */}
+      <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+        <h4 className="font-semibold mb-3 flex items-center space-x-2 text-slogan-fg">
+          <Info className="w-4 h-4 text-slogan-accent" />
+          <span>Tips for Great Slogans</span>
+        </h4>
+        <ul className="space-y-2 text-sm text-slogan-muted">
+          <li className="flex items-start space-x-2">
+            <Check className="w-4 h-4 text-slogan-accent mt-0.5 flex-shrink-0" />
+            <span>Keep it short and memorable (5-8 words work best)</span>
+          </li>
+          <li className="flex items-start space-x-2">
+            <Check className="w-4 h-4 text-slogan-accent mt-0.5 flex-shrink-0" />
+            <span>Focus on your unique value proposition</span>
+          </li>
+          <li className="flex items-start space-x-2">
+            <Check className="w-4 h-4 text-slogan-accent mt-0.5 flex-shrink-0" />
+            <span>Use active language and strong verbs</span>
+          </li>
+          <li className="flex items-start space-x-2">
+            <Check className="w-4 h-4 text-slogan-accent mt-0.5 flex-shrink-0" />
+            <span>Make it relevant to your target audience</span>
+          </li>
+        </ul>
+      </div>
+
+      {/* Features Section */}
+      <div className="grid md:grid-cols-3 gap-4">
+        <div className="text-center p-4 bg-white/5 rounded-lg border border-white/10">
+          <div className="w-10 h-10 bg-slogan-accent/20 rounded-lg flex items-center justify-center mx-auto mb-3">
+            <Zap className="w-5 h-5 text-slogan-accent" />
+          </div>
+          <h3 className="font-semibold text-sm mb-1 text-slogan-fg">Instant Generation</h3>
+          <p className="text-xs text-slogan-muted">
+            Get multiple creative slogans in seconds
+          </p>
+        </div>
+
+        <div className="text-center p-4 bg-white/5 rounded-lg border border-white/10">
+          <div className="w-10 h-10 bg-slogan-accent/20 rounded-lg flex items-center justify-center mx-auto mb-3">
+            <Globe className="w-5 h-5 text-slogan-accent" />
+          </div>
+          <h3 className="font-semibold text-sm mb-1 text-slogan-fg">Multiple Languages</h3>
+          <p className="text-xs text-slogan-muted">
+            Create slogans for global audiences
+          </p>
+        </div>
+
+        <div className="text-center p-4 bg-white/5 rounded-lg border border-white/10">
+          <div className="w-10 h-10 bg-slogan-accent/20 rounded-lg flex items-center justify-center mx-auto mb-3">
+            <Brain className="w-5 h-5 text-slogan-accent" />
+          </div>
+          <h3 className="font-semibold text-sm mb-1 text-slogan-fg">AI Explanations</h3>
+          <p className="text-xs text-slogan-muted">
+            Understand the strategy behind each slogan
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
